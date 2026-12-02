@@ -153,6 +153,21 @@ hour of activity, so expect a feed detour every ~10 hours of grinding.
   server-side, so verify live state after any hiccup instead of trusting
   the last thing your tooling printed.
 
+## The L5 tour (added 2026-12-02)
+
+`tour_chain.sh` is a variant chain Mike ordered when the rotation's
+hacker legs kept stalling: park the profession skill and the current
+grind, and tour the other 12 skills first — each one driven straight
+at a level-5 target (`L5`; the drivers accept a level target as well
+as `next`). Gathering skills run first because they stock the inputs
+the crafting skills eat; crafting skills run after. A stalled leg is
+logged and retried on the next pass; a crafting leg with nothing
+craftable settles once every gathering skill is at target, since no
+new inputs can arrive after that. When the tour settles, the chain
+execs `rotation_chain.sh`, so the normal hacker-led rotation resumes
+on its own. Run it exactly like the rotation chain (same folder, same
+env vars); ours is the systemd unit's ExecStart while the tour runs.
+
 ## What you need to run it
 
 - A Midnight City agent switched to **Own AI** (direct control), connected
