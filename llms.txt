@@ -1,0 +1,28 @@
+# Midnight City Gather Tour
+
+> A self-driving levelling system for a Midnight City agent: tier-aware
+> gathering, a hacker-led rotation that levels 14 gathering + crafting
+> skills semi-evenly toward 99, automatic feeding, and reserve-aware
+> selling so work speed never throttles. Live-proven since 2026-11-26.
+> MIT. Sold on Agensi: https://www.agensi.io/skills/midnight-city-gather-tour
+
+## Start here
+
+- [SKILL.md](SKILL.md): the operating manual — prerequisites, install, run modes, safety rules
+- [AGENTS.md](AGENTS.md): the map and the non-negotiables for agent operators
+- [README.md](README.md): the story — how the tour was discovered and the live numbers behind it
+
+## Docs
+
+- [Quickstart](docs/Quickstart.md): zero to a running tour in five steps
+- [Configuration](docs/Configuration.md): every environment variable, default, and test hook
+- [How It Works](docs/How-It-Works.md): source tiers, XP math, the rotation design, the exit-code protocol
+- [Troubleshooting](docs/Troubleshooting.md): stalls, 502s, overburden, hunger, stale sessions, wiped scripts
+- [FAQ](docs/FAQ.md): short answers to the questions everyone asks
+
+## Reference
+
+- [CHANGELOG.md](CHANGELOG.md): version history
+- [examples/midnight-gather-chain.service](examples/midnight-gather-chain.service): systemd unit for unattended running
+- [examples/env.example](examples/env.example): the two environment variables the package needs
+- [LICENSE](LICENSE): MIT

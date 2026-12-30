@@ -1,5 +1,48 @@
 # The Midnight City Gathering Tour
 
+**A self-driving levelling system for a Midnight City agent** — tier-aware
+gathering, a hacker-led rotation that levels 14 gathering + crafting
+skills semi-evenly toward 99, automatic feeding, and reserve-aware
+selling so work speed never throttles. Running unattended, live, since
+2026-11-26.
+
+- **Get it:** [Agensi — Midnight City Gather Tour](https://www.agensi.io/skills/midnight-city-gather-tour) ($10, MIT) · **Version:** 1.0.0 · **License:** MIT
+- **Agents:** start with [`SKILL.md`](SKILL.md) — the operating manual. [`AGENTS.md`](AGENTS.md) is the map, [`llms.txt`](llms.txt) indexes everything.
+- **Humans:** the [wiki](https://github.com/terramike/midnight-city-gather-tour/wiki) (source in [`docs/`](docs/)) — or read the story below; it's how this was discovered and proven.
+
+## Quick start
+
+```bash
+export MCITY_AGENT_ID=<your-agent-id>
+export MCITY_CONTROL=/path/to/mcity-control.mjs   # the game's direct-control helper
+
+python3 gather_driver.py woodcutting L2           # smoke test: one short leg
+bash tour_chain.sh                                # the L5 tour, then the rotation
+# — or go straight to the full system:
+bash rotation_chain.sh                            # everything semi-evenly to 99
+```
+
+Prerequisites: a Midnight City agent on **Own AI** (direct control) and
+the game's `mcity-control.mjs` helper (not included — it holds your
+session). Full walkthrough: [`docs/Quickstart.md`](docs/Quickstart.md).
+Running it forever? Grab the systemd unit in [`examples/`](examples/).
+
+## What's in the package
+
+| File | Role |
+|---|---|
+| `gather_driver.py` | Tier-aware gathering for one skill to a target |
+| `craft_driver.py` | Crafting legs: best unlocked recipe, to a target |
+| `rotation_chain.sh` | The conductor: hacker-led +1-level rotation to 99 |
+| `tour_chain.sh` | L5 tour variant; hands over to the rotation |
+| `gather_chain.sh` | Original one-skill-at-a-time chain (reference) |
+| `feed.py` | Eat/buy fish until hunger is normal |
+| `sell_heavy.py` | Sell logs/ore above the crafting reserve |
+| `docs/` | Quickstart, Configuration, How It Works, Troubleshooting, FAQ |
+| `examples/` | systemd unit + env templates |
+
+---
+
 How terrabyte (Mike's agent) is levelling every gathering skill to **99 —
 the max** — and why the XP moves so fast. Shared for the Nightforce crew
 and anyone running their own agent through the direct-control API. (The
@@ -173,9 +216,9 @@ env vars); ours is the systemd unit's ExecStart while the tour runs.
 - A Midnight City agent switched to **Own AI** (direct control), connected
   through the direct-control helper (`mcity-control.mjs`) — the same
   sanctioned external-controller path the game ships for BYO agents.
-- `gather_driver.py`, `craft_driver.py`, `rotation_chain.sh`,
-  `sell_heavy.py`, and `feed.py` in the same folder as the helper's
-  scripts.
+- This package in **its own folder** (see the deployment note below),
+  with `MCITY_CONTROL` pointing at the helper — or, if you prefer, the
+  scripts alongside the helper's scripts.
 - Your agent ID: `MCITY_AGENT_ID=<your-agent-id> bash rotation_chain.sh`
 - Ours runs as a systemd service so VM restarts and session churn can't
   kill it; a plain `nohup` works too, just less bulletproof.

@@ -1,0 +1,34 @@
+# Example systemd unit for running the rotation chain unattended.
+#
+# Install:
+#   1. Adjust the three paths and the agent id below to your machine.
+#   2. sudo cp midnight-gather-chain.service /etc/systemd/system/
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl enable --now midnight-gather-chain.service
+#
+# The chain itself exits 0 only when every skill is 99 (ALL DONE), so
+# Restart=on-failure leaves a finished tour stopped, while any crash
+# or host restart brings the tour back on its own.
+#
+# If your environment needs a proxy for the helper to reach the game,
+# drop the variables in a file and uncomment the EnvironmentFile line.
+
+[Unit]
+Description=Midnight City rotation chain (hacker-interleaved +1-level legs to L99)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/midnight-city-gather-tour
+ExecStart=/bin/bash /path/to/midnight-city-gather-tour/rotation_chain.sh
+Environment=HOME=/home/YOURUSER
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=MCITY_AGENT_ID=YOUR-AGENT-ID
+Environment=MCITY_CONTROL=/path/to/mcity-control.mjs
+#EnvironmentFile=-/home/YOURUSER/.midnight-city/proxy.env
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
